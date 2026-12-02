@@ -19,17 +19,10 @@ function isDateKey(value) {
     date.getDate() === +parts[2];
 }
 
-function setStatus(message, isError) {
-  var status = $('sync-status');
-  status.textContent = message;
-  status.classList.toggle('sync-error', !!isError);
-}
-
 function setDate(k, blocked) {
   if (!dataReady || !datesRef) return;
   datesRef.child(k).set(blocked ? true : null).catch(function(error) {
     console.error('날짜 저장 실패:', error);
-    setStatus('날짜를 저장하지 못했어요. 인터넷 연결과 Firebase 권한을 확인해 주세요.', true);
   });
 }
 
@@ -45,7 +38,6 @@ function migrateLegacyDates(ref) {
     dates = Array.isArray(saved) ? saved.filter(isDateKey) : [];
   } catch (error) {
     console.error('기존 날짜를 읽지 못했습니다:', error);
-    setStatus('이 기기에 저장된 이전 날짜를 읽지 못했어요. 브라우저 저장소를 확인해 주세요.', true);
     return;
   }
 
@@ -53,10 +45,8 @@ function migrateLegacyDates(ref) {
     return ref.child(date).set(true);
   })).then(function() {
     localStorage.setItem(marker, '1');
-    if (dates.length) setStatus('이 기기의 이전 날짜를 공유 일정에 추가했어요.');
   }).catch(function(error) {
     console.error('이전 날짜 동기화 실패:', error);
-    setStatus('이전 날짜를 공유 일정에 옮기지 못했어요. 새로고침해 다시 시도해 주세요.', true);
   });
 }
 
@@ -112,7 +102,7 @@ var isConfigured = firebaseConfig &&
   firebaseConfig.appId && firebaseConfig.appId.indexOf('REPLACE_') !== 0;
 
 if (!isConfigured) {
-  setStatus('assets/js/firebase-config.js에 Firebase 웹 앱 설정을 입력해 주세요.', true);
+  console.error('Firebase 설정이 올바르지 않습니다. assets/js/firebase-config.js를 확인하세요.');
 } else {
   try {
     firebase.initializeApp(firebaseConfig);
@@ -127,17 +117,14 @@ if (!isConfigured) {
         B = [];
         dataReady = false;
         draw();
-        setStatus('공유 일정에 연결하는 중입니다.');
         auth.signInAnonymously().catch(function(error) {
           console.error('익명 Firebase 인증 실패:', error);
-          setStatus('공유 일정에 연결할 수 없어요. Firebase에서 익명 로그인을 활성화해 주세요.', true);
         });
         return;
       }
 
       dataReady = false;
       draw();
-      setStatus('공유 일정을 불러오는 중입니다.');
       datesRef.off();
       datesRef.on('value', function(snapshot) {
         var stored = snapshot.val() || {};
@@ -146,22 +133,18 @@ if (!isConfigured) {
         }).sort();
         dataReady = true;
         draw();
-        setStatus('실시간으로 공유 중 · ' + (user.email || '로그인됨'));
         migrateLegacyDates(datesRef);
       }, function(error) {
         console.error('공유 일정 읽기 실패:', error);
         B = [];
         dataReady = false;
         draw();
-        setStatus('공유 일정에 접근할 수 없어요. Firebase Database 규칙을 확인해 주세요.', true);
       });
     }, function(error) {
       console.error('Firebase 로그인 상태 확인 실패:', error);
-      setStatus('로그인 상태를 확인하지 못했어요. 페이지를 새로고침해 주세요.', true);
     });
   } catch (error) {
     console.error('Firebase 초기화 실패:', error);
-    setStatus('Firebase 초기화에 실패했어요. 웹 앱 설정을 확인해 주세요.', true);
   }
 }
 

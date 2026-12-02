@@ -51,9 +51,6 @@ h3{font-size:18px;margin:0 0 8px;}
 .cal button:disabled{cursor:default;opacity:.5}
 .cal button.x{background:var(--pt2);color:var(--sub);}
 .cal button.x::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--pt);font-size:20px;text-decoration:none}
-.sync-auth{margin-bottom:14px}
-.sync-auth p{margin:0}
-.sync-error{color:#b43b2c}
 .add{display:flex;gap:8px;margin:12px 0}
 .add input{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px 'Orbit',sans-serif}
 .add button{border:0;background:var(--pt);color:#fff;border-radius:10px;padding:0 16px;font:700 15px 'Orbit',sans-serif;cursor:pointer}
