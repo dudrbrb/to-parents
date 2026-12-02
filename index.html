@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>반갑습니다 · 상견례</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbit&family=Do+Hyeon&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style/base.css">
+</head>
+<body>
+
+<!-- 네비게이션 바 -->
+<nav class="navbar">
+  <a class="logo" href="index.html">반갑습니다</a>
+  <button class="hamburger" id="hamBtn" aria-label="메뉴">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- 전체화면 메뉴 -->
+<div class="nav-overlay" id="navOverlay">
+  <a href="index.html" class="active">메인</a>
+  <a href="prep.html">함께 준비하기</a>
+  <a href="menu.html">오늘의 메뉴</a>
+  <a href="gallery.html">갤러리</a>
+</div>
+
+<div id="app">
+
+  <div id="p1">
+
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="ph" id="heroPh">
+        <span>📷 우리 사진<br>(메인 사진 넣는 자리)</span>
+      </div>
+      <h1>반갑습니다 !</h1>
+      <p>소중한 자리에 와주셔서 감사합니다</p>
+    </section>
+
+    <!-- 우리 소개 -->
+    <section id="us">
+      <div class="eyebrow">about us</div>
+      <h2>우리 소개</h2>
+      <p class="sub">어릴 적 모습과 함께 소개할게요</p>
+
+      <div class="pol">
+        <div class="ph"><img src="assets/img/hs.png" alt="신부 어릴 적"></div>
+
+        <img src="assets/img/airplane.png" style="width: 140px; position: absolute; bottom: -12px; left: -40px">
+      </div>
+      <div class="card person">
+        <h3>최현석(崔賢錫)</h3>
+        <div class="b">1994.11.01</div>
+        <div>
+          <span class="tag">#작업치료 전공</span>
+          <span class="tag">#전기로 전직</span>
+          <span class="tag">#풋살</span>
+        </div>
+      </div> 
+
+      <div class="pol" style="margin-top: 80px;">
+        <div class="ph"><img src="assets/img/gy.png" alt="신랑 어릴 적"></div>
+        <img src="assets/img/flower.png" style="width: 140px; position: absolute; bottom: -10px; right: -30px">
+      </div>
+      <div class="card person">
+        <h3>홍가영(洪嘉英)</h3>
+        <div class="b">1998.09.10</div>
+        <div>
+          <span class="tag">#컴퓨터공학 전공</span>
+          <span class="tag">#뜨개질</span>
+          <span class="tag">#동물 사랑</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 가족 소개 -->
+    <section id="family">
+      <div class="eyebrow">our family</div>
+      <h2>가족 소개</h2>
+      <p class="sub">저희를 키워주신 소중한 분들이에요</p>
+
+      <div class="fam">
+        <div class="card"><b>가영이 아버님</b>1973.11.25 (음력)<br>취미:🧵뜨개질</div>
+        <div class="card"><b>현석이 아버님</b>1959.08.20 (음력)<br>취미:🎾테니스</div>
+        <div class="card"><b>가영이 어머님</b>1973.03.07 (음력)<br>취미:🌱농사</div>
+        <div class="card"><b>현석이 어머님</b>1966.03.11 (양력)<br>취미:🎾테니스</div>
+      </div>
+
+      <div class="note">
+        👦 가영이에게는 <b>남동생</b>이 있어요.<br>
+        👩‍❤️‍👨 현석이에게는 <b>누나와 매형</b>이 있어요.
+      </div>
+    </section>
+
+    <!-- 결혼 준비 안내 -->
+    <section id="prep">
+      <div class="eyebrow">wedding plan</div>
+      <h2>결혼 준비 안내</h2>
+      <p class="sub">이렇게 준비하려고 해요</p>
+
+      <div class="tl">
+        <div class="st" data-n="1">
+          <h4>예식장 계약</h4>
+          <p>후보 TOP 2</p>
+          <div class="opts">
+            <div>🏛️ 안산<br>AW컨벤션</div>
+            <div>🏰 빌라드지디<br>안산</div>
+          </div>
+        </div>
+        <div class="st" data-n="2">
+          <h4>웨딩 촬영</h4>
+          <p>우리의 가장 예쁜 순간을 담아올게요.</p>
+        </div>
+        <div class="st" data-n="3">
+          <h4>상견례</h4>
+          <p>형제자매까지 모두 모여 함께 식사해요.</p>
+        </div>
+        <div class="st" data-n="4">
+          <h4>본식 준비</h4>
+          <p>드레스 · 예복 · 혼주 한복 · 양복 등 예식 당일에 필요한 내용을 준비해요.</p>
+        </div>
+        <div class="st" data-n="5">
+          <h4>예식</h4>
+        </div>
+      </div>
+
+      <a class="btn" href="prep.html">상세 준비 보러가기 →</a>
+    </section>
+
+    
+
+    <!-- 사진 앨범 -->
+    <section id="album">
+      <div class="eyebrow">our album</div>
+      <h2>우리 사진 앨범</h2>
+      <p class="sub">사진을 누르면 크게 볼 수 있어요</p>
+      <div class="grid" id="grid"></div>
+      <a class="btn-more" href="gallery.html">사진 더보기 →</a>
+    </section>
+
+    <!-- 감사 인사 -->
+    <section class="thanks">
+      <div class="hd">💐</div>
+      <p>사랑으로 키워주셔서<br>감사합니다.</p>
+      <p>부모님께 배운 사랑으로<br>서로를 아끼고 배려하며<br>즐겁게 살겠습니다.</p>
+    </section>
+
+  </div><!-- /#p1 -->
+
+</div><!-- /#app -->
+
+<!-- 사진 라이트박스 -->
+<div id="lb">
+  <div class="big" id="lbi"></div>
+  <button id="lbx">닫기</button>
+  <button id="lbp">‹</button>
+  <button id="lbn">›</button>
+  <div id="lbc"></div>
+</div>
+
+<script src="assets/js/script.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

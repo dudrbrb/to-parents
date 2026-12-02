@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "blockedDates": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'family1@example.com' || auth.token.email === 'family2@example.com' || auth.token.email === 'family3@example.com' || auth.token.email === 'family4@example.com' || auth.token.email === 'family5@example.com' || auth.token.email === 'family6@example.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'family1@example.com' || auth.token.email === 'family2@example.com' || auth.token.email === 'family3@example.com' || auth.token.email === 'family4@example.com' || auth.token.email === 'family5@example.com' || auth.token.email === 'family6@example.com')",
+      "$date": {
+        ".validate": "$date.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.isBoolean()"
+      }
+    }
+  }
+}
