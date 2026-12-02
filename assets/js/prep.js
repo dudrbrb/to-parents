@@ -119,30 +119,7 @@ if (!isConfigured) {
     var auth = firebase.auth();
     datesRef = firebase.database().ref('blockedDates');
 
-    $('signin').onclick = function() {
-      var provider = new firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      auth.signInWithRedirect(provider).catch(function(error) {
-        console.error('Google 로그인 실패:', error);
-        setStatus('Google 로그인에 실패했어요. Firebase 인증 설정을 확인해 주세요.', true);
-      });
-    };
-
-    $('signout').onclick = function() {
-      auth.signOut().catch(function(error) {
-        console.error('로그아웃 실패:', error);
-        setStatus('로그아웃하지 못했어요. 다시 시도해 주세요.', true);
-      });
-    };
-
-    auth.getRedirectResult().catch(function(error) {
-      console.error('Google 로그인 결과 처리 실패:', error);
-      setStatus('Google 로그인을 완료하지 못했어요. 인증 도메인 설정을 확인해 주세요.', true);
-    });
-
     auth.onAuthStateChanged(function(user) {
-      $('signin').hidden = !!user;
-      $('signout').hidden = !user;
       migrationStarted = false;
 
       if (!user) {
@@ -150,7 +127,11 @@ if (!isConfigured) {
         B = [];
         dataReady = false;
         draw();
-        setStatus('공유 일정을 보려면 허용된 Google 계정으로 로그인하세요.');
+        setStatus('공유 일정에 연결하는 중입니다.');
+        auth.signInAnonymously().catch(function(error) {
+          console.error('익명 Firebase 인증 실패:', error);
+          setStatus('공유 일정에 연결할 수 없어요. Firebase에서 익명 로그인을 활성화해 주세요.', true);
+        });
         return;
       }
 
@@ -172,8 +153,7 @@ if (!isConfigured) {
         B = [];
         dataReady = false;
         draw();
-        setStatus('공유 일정에 접근할 수 없어요. 로그인 계정 ' + (user.email || '') +
-          '이 Firebase 허용 이메일 목록에 있는지 확인해 주세요.', true);
+        setStatus('공유 일정에 접근할 수 없어요. Firebase Database 규칙을 확인해 주세요.', true);
       });
     }, function(error) {
       console.error('Firebase 로그인 상태 확인 실패:', error);
