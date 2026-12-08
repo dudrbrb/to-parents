@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>반갑습니다 · 상견례</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbit&family=Do+Hyeon&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="assets/style/base.css">
 </head>
 <body>
@@ -84,7 +85,7 @@
         <div class="card"><b>가영이 아버님</b>1973.11.25 (음력)<br>취미:🌱농사</div>
         <div class="card"><b>현석이 아버님</b>1959.08.20 (음력)<br>취미:🎾테니스</div>
         <div class="card"><b>가영이 어머님</b>1973.03.07 (음력)<br>취미:🧵뜨개질</div>
-        <div class="card"><b>현석이 어머님</b>1966.03.11 (양력)<br>취미:🎾테니스</div>
+        <div class="card"><b>현석이 어머님</b>1966.02.25 (음력)<br>취미:🎾테니스</div>
       </div>
 
       <div class="note">
@@ -104,8 +105,8 @@
           <h4>예식장 계약</h4>
           <p>후보 TOP 2</p>
           <div class="opts">
-            <div>🏛️ 안산<br>AW컨벤션</div>
-            <div>🏰 빌라드지디<br>안산</div>
+            <a href="https://naver.me/GWeyeWHp" target="_blank" rel="noopener noreferrer">🏛️ 안산<br>AW컨벤션</a>
+            <a href="https://naver.me/x7ndUhZi" target="_blank" rel="noopener noreferrer">🏰 빌라드지디<br>안산</a>
           </div>
         </div>
         <div class="st" data-n="2">
@@ -152,12 +153,16 @@
 
 <!-- 사진 라이트박스 -->
 <div id="lb">
-  <div class="big" id="lbi"></div>
+  <div class="big swiper" id="lbi">
+    <div class="swiper-wrapper"></div>
+  </div>
   <button id="lbp">‹</button>
   <button id="lbn">›</button>
   <div id="lbc"></div>
+  <button id="lbClose">닫기</button>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="assets/js/script.js"></script>
 <script src="assets/js/nav.js"></script>
 </body>

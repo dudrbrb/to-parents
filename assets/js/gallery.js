@@ -28,24 +28,46 @@ for (var i = 0; i < N; i++) {
   })(i);
 }
 
+var slideWrapper = $('lbi').querySelector('.swiper-wrapper');
+for (var j = 0; j < N; j++) {
+  var slide = document.createElement('div');
+  var image = document.createElement('img');
+  slide.className = 'swiper-slide';
+  image.src = PHOTOS[j];
+  image.alt = '';
+  slide.appendChild(image);
+  slideWrapper.appendChild(slide);
+}
+
+var swiper = new Swiper('#lbi', {
+  init: false,
+  loop: true,
+  navigation: {
+    prevEl: '#lbp',
+    nextEl: '#lbn'
+  },
+  on: {
+    slideChange: function() {
+      cur = this.realIndex;
+      $('lbc').textContent = (cur + 1) + ' / ' + N;
+    }
+  }
+});
+
 function openLb(i) {
   cur = (i + N) % N;
-  $('lbi').innerHTML = tile(cur);
-  $('lbc').textContent = (cur + 1) + ' / ' + N;
   $('lb').classList.add('on');
+  if (!swiper.initialized) {
+    swiper.init();
+  } else {
+    swiper.update();
+  }
+  swiper.slideToLoop(cur, 0, false);
+  $('lbc').textContent = (cur + 1) + ' / ' + N;
 }
-$('lbx').onclick = function() { $('lb').classList.remove('on'); };
-$('lbp').onclick = function() { openLb(cur - 1); };
-$('lbn').onclick = function() { openLb(cur + 1); };
+$('lbClose').onclick = function() { $('lb').classList.remove('on'); };
 
 // 배경(어두운 영역) 클릭 시 닫기
 $('lb').addEventListener('click', function(e) {
   if (e.target === this) $('lb').classList.remove('on');
-});
-
-var sx = 0;
-$('lb').addEventListener('touchstart', function(e) { sx = e.touches[0].clientX; });
-$('lb').addEventListener('touchend', function(e) {
-  var d = e.changedTouches[0].clientX - sx;
-  if (Math.abs(d) > 40) openLb(cur + (d < 0 ? 1 : -1));
 });
