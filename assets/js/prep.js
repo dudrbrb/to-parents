@@ -5,7 +5,7 @@ var B = [];
 var datesRef = null;
 var dataReady = false;
 var migrationStarted = false;
-var vy = new Date().getFullYear(), vm = new Date().getMonth();
+var vy = 2027, vm = 8;
 
 function pad(n) { return n < 10 ? '0' + n : '' + n; }
 function key(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
